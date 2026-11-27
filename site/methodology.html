@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See how the final-year stroke prediction experiment split the data, prepared inputs, fit candidates, and evaluated results.">
+  <meta name="theme-color" content="#102c25">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+  <title>Methodology · StrokeLab</title>
+</head>
+<body data-page="method">
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="rail" aria-label="Site navigation">
+    <div class="rail-head">
+      <a href="./" class="brand"><span class="brand-mark"><span class="icon" data-icon="activity" aria-hidden="true"></span></span><span>StrokeLab<small>Research workspace</small></span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation"><span class="icon" data-icon="menu" aria-hidden="true"></span><span>Menu</span></button>
+    </div>
+    <nav id="navigation" aria-label="Main" class="navigation">
+      <div class="nav-caption">Workspace</div>
+      <a href="./" ><span class="icon" data-icon="layout-dashboard" aria-hidden="true"></span><span>Overview</span></a>
+      <a href="lab.html" ><span class="icon" data-icon="flask-conical" aria-hidden="true"></span><span>Model lab</span></a>
+      <a href="results.html" ><span class="icon" data-icon="chart-no-axes-combined" aria-hidden="true"></span><span>Results</span></a>
+      <a href="dataset.html" ><span class="icon" data-icon="database" aria-hidden="true"></span><span>Dataset</span></a>
+      <a href="methodology.html" aria-current="page"><span class="icon" data-icon="layers-3" aria-hidden="true"></span><span>Methodology</span></a>
+    </nav>
+    <div class="rail-foot">
+      <div class="rail-note"><span class="status-dot"></span><span>Educational research</span></div>
+      <p>Ajayi Titus Adetolani<br><span>Federal University Oye-Ekiti</span></p>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="topbar-inner"><div><span class="icon" data-icon="panels-top-left" aria-hidden="true"></span><span>StrokeLab</span><span class="crumb-sep">/</span><strong>Methodology</strong></div><span class="top-label"><span class="icon" data-icon="graduation-cap" aria-hidden="true"></span> Final-year project</span></div></header>
+    <main id="main" class="content" tabindex="-1">
+      <header class="page-header"><div class="eyebrow"><span></span>Research design</div><h1>Methodology</h1><p>A walkthrough of the saved Kaggle experiment and how the web app runs two of its fitted classifiers.</p></header>
+      <section class="panel project-card"><div><h2>Performance Analysis of Machine Learning Algorithms for Early Stroke Prediction</h2><p>Ajayi Titus Adetolani · BSc Computer Science<br>Federal University Oye-Ekiti · 2026</p></div><span class="route-icon" data-icon="graduation-cap" aria-hidden="true"></span></section>
+      <section class="method-grid" aria-label="Experiment pipeline">
+        <article class="panel method-step"><span><span class="icon" data-icon="database" aria-hidden="true"></span> Data preparation</span><h2>Define the target</h2><p>Drop the identifier and exclude the record with gender marked Other. Use the recorded stroke label as the binary target. Derive age, BMI, and glucose groups from fixed cut points.</p></article>
+        <article class="panel method-step"><span><span class="icon" data-icon="split" aria-hidden="true"></span> Evaluation design</span><h2>Stratify the splits</h2><p>Use seed 42 and a roughly 70/15/15 stratified split. The saved notebook reports 3,575 training, 767 validation, and 767 test observations.</p></article>
+        <article class="panel method-step"><span><span class="icon" data-icon="sliders-horizontal" aria-hidden="true"></span> Feature processing</span><h2>Fit transformations on training data</h2><p>Use a seven-neighbor distance-weighted imputer and standardization for numeric fields. Impute missing categorical values with the most frequent category, then one-hot encode. The six evaluated pipelines received 35 transformed features.</p></article>
+        <article class="panel method-step"><span><span class="icon" data-icon="layers-3" aria-hidden="true"></span> Training</span><h2>Fit competing classifiers</h2><p>Five classical classifiers used NVIDIA RAPIDS in the saved run. LightGBM used gradient boosting with early stopping. XGBoost and CatBoost attempts ended in configuration errors.</p></article>
+        <article class="panel method-step"><span><span class="icon" data-icon="scan-line" aria-hidden="true"></span> Operating point</span><h2>Select thresholds on validation</h2><p>Scan 181 thresholds from 0.05 to 0.95 and select the first threshold with the best validation F1 for each fitted classifier.</p></article>
+        <article class="panel method-step"><span><span class="icon" data-icon="chart-no-axes-combined" aria-hidden="true"></span> Evaluation</span><h2>Measure errors on the test split</h2><p>Report accuracy, precision, recall, F1 and ROC AUC. The original notebook also reports fit time, CPU time and memory delta measured during training.</p></article>
+      </section>
+      <section id="limits" class="panel evidence limit-section">
+        <header class="panel-head"><div><h2>Research limitations</h2><p>How far the reported evidence goes</p></div></header>
+        <div class="limit-grid"><div><h3>Retrospective ranking</h3><p>The threshold was tuned on validation data. The notebook then called Random Forest the best model using test F1. This makes the reported test ranking exploratory. Logistic Regression had the highest validation F1.</p></div><div><h3>Rare positive class</h3><p>There were only 37 stroke-positive test observations. At the saved threshold, Random Forest identified 25 of them, missed 12, and flagged 90 of 730 negative records.</p></div><div><h3>Timing and transferability</h3><p>The study did not establish a prospective prediction horizon, clinical calibration, evaluation at an independent site, or performance across demographic subgroups.</p></div><div><h3>Deployment boundary</h3><p>The lab runs the saved trees and train-fitted scaling and encoding for complete synthetic profiles. The neighbor-based imputer, individual-row artifacts, and remaining classifier binaries stay out of the public bundle.</p></div></div>
+      </section>
+    </main>
+    <footer class="footer"><span>StrokeLab · Ajayi Titus Adetolani</span><span>BSc Computer Science · FUOYE</span><a href="methodology.html#limits">Research limitations <span class="icon" data-icon="arrow-up-right" aria-hidden="true"></span></a></footer>
+  </div>
+</body>
+</html>
