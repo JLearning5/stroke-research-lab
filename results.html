@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Inspect the six classifiers, saved metrics, confusion matrices, and figures from the Kaggle experiment.">
+  <meta name="theme-color" content="#102c25">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+  <title>Results · StrokeLab</title>
+</head>
+<body data-page="results">
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="rail" aria-label="Site navigation">
+    <div class="rail-head">
+      <a href="./" class="brand"><span class="brand-mark"><span class="icon" data-icon="activity" aria-hidden="true"></span></span><span>StrokeLab<small>Research workspace</small></span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation"><span class="icon" data-icon="menu" aria-hidden="true"></span><span>Menu</span></button>
+    </div>
+    <nav id="navigation" aria-label="Main" class="navigation">
+      <div class="nav-caption">Workspace</div>
+      <a href="./" ><span class="icon" data-icon="layout-dashboard" aria-hidden="true"></span><span>Overview</span></a>
+      <a href="lab.html" ><span class="icon" data-icon="flask-conical" aria-hidden="true"></span><span>Model lab</span></a>
+      <a href="results.html" aria-current="page"><span class="icon" data-icon="chart-no-axes-combined" aria-hidden="true"></span><span>Results</span></a>
+      <a href="dataset.html" ><span class="icon" data-icon="database" aria-hidden="true"></span><span>Dataset</span></a>
+      <a href="methodology.html" ><span class="icon" data-icon="layers-3" aria-hidden="true"></span><span>Methodology</span></a>
+    </nav>
+    <div class="rail-foot">
+      <div class="rail-note"><span class="status-dot"></span><span>Educational research</span></div>
+      <p>Ajayi Titus Adetolani<br><span>Federal University Oye-Ekiti</span></p>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="topbar-inner"><div><span class="icon" data-icon="panels-top-left" aria-hidden="true"></span><span>StrokeLab</span><span class="crumb-sep">/</span><strong>Results</strong></div><span class="top-label"><span class="icon" data-icon="graduation-cap" aria-hidden="true"></span> Final-year project</span></div></header>
+    <main id="main" class="content" tabindex="-1">
+      <header class="page-header"><div class="eyebrow"><span></span>Experiment evidence</div><h1>Study results</h1><p>Compare six fitted classifiers on the same 767-row test split. The notebook selected per-model thresholds on the validation split.</p></header>
+      <div class="metrics metrics-three" aria-label="Evaluation highlights">
+        <article><span class="metric-icon" data-icon="chart-no-axes-combined" aria-hidden="true"></span><strong>0.3289</strong><span>Highest reported test F1</span><small>Random Forest · threshold 0.100</small></article>
+        <article><span class="metric-icon" data-icon="chart-no-axes-combined" aria-hidden="true"></span><strong>0.3289</strong><span>Highest validation F1</span><small>Logistic Regression · threshold 0.105</small></article>
+        <article><span class="metric-icon" data-icon="scan-line" aria-hidden="true"></span><strong>37</strong><span>Positive cases in test set</span><small>4.8% of 767 held-out observations</small></article>
+      </div>
+      <section class="results-grid">
+        <article class="panel chart-panel">
+          <header class="panel-head"><div><h2>Model comparison</h2><p id="metric-context">Positive-class F1 · test split</p></div><label class="compact-label"><span>Metric</span><select id="metric-picker"><option value="test_f1">Test F1</option><option value="val_f1_at_thr">Validation F1</option><option value="test_roc_auc">Test ROC AUC</option><option value="test_recall">Test recall</option><option value="test_precision">Test precision</option><option value="test_accuracy">Test accuracy</option></select></label></header>
+          <div id="comparison-bars" class="comparison-bars" aria-live="polite"><p>Loading the reported metrics…</p></div>
+        </article>
+        <article class="panel matrix-panel">
+          <header class="panel-head"><div><h2>Confusion matrix</h2><p>Counts on the test split</p></div></header>
+          <label class="compact-label matrix-select"><span>Classifier</span><select id="matrix-picker"></select></label>
+          <div id="matrix" aria-live="polite"></div>
+        </article>
+      </section>
+      <section class="panel evidence">
+        <header class="panel-head"><div><h2>Full evaluation table</h2><p>Original study metrics · threshold chosen using validation F1</p></div><a class="button secondary" href="data/study-metrics.csv">Metrics CSV <span class="icon" data-icon="download" aria-hidden="true"></span></a></header>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable model metrics"><table><caption class="sr-only">Validation and test metrics by classifier</caption><thead><tr><th scope="col">Classifier</th><th scope="col">Threshold</th><th scope="col">Val F1</th><th scope="col">Test F1</th><th scope="col">ROC AUC</th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">Accuracy</th></tr></thead><tbody id="metrics-table"></tbody></table></div>
+      </section>
+      <section class="panel evidence">
+        <header class="panel-head"><div><h2>Original study figures</h2><p>Notebook exports · test curves and training resources</p></div><label class="compact-label"><span>Figure</span><select id="figure-picker"><option value="roc_curve">ROC curve</option><option value="precision_recall_curve">Precision–recall</option><option value="f1_confidence_curve">F1 by threshold</option><option value="precision_confidence_curve">Precision by threshold</option><option value="recall_confidence_curve">Recall by threshold</option><option value="cpu_usage_comparison_training">Training CPU time</option><option value="memory_usage_comparison_training">Training memory delta</option></select></label></header>
+        <figure class="study-figure"><a id="figure-link" href="figures/roc_curve_comparison.webp" target="_blank" rel="noopener"><img id="study-figure" src="figures/roc_curve_comparison.webp" alt="ROC curves from the six fitted classifiers on the test split" loading="lazy"></a><figcaption id="figure-caption">Area under the ROC curve compares ranking ability across thresholds.</figcaption></figure>
+      </section>
+      <div class="notice"><span class="icon" data-icon="info" aria-hidden="true"></span><div>The notebook ranked candidates using test F1. Read that ranking as a retrospective comparison. Logistic Regression leads on validation F1. XGBoost and CatBoost failed during the saved run and have no comparable metrics. <a href="methodology.html#limits">Review the evaluation limits <span class="icon" data-icon="arrow-up-right" aria-hidden="true"></span></a></div></div>
+    </main>
+    <footer class="footer"><span>StrokeLab · Ajayi Titus Adetolani</span><span>BSc Computer Science · FUOYE</span><a href="methodology.html#limits">Research limitations <span class="icon" data-icon="arrow-up-right" aria-hidden="true"></span></a></footer>
+  </div>
+</body>
+</html>

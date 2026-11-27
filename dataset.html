@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the Kaggle Stroke Prediction Dataset, its class distribution and feature definitions.">
+  <meta name="theme-color" content="#102c25">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+  <title>Dataset · StrokeLab</title>
+</head>
+<body data-page="dataset">
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="rail" aria-label="Site navigation">
+    <div class="rail-head">
+      <a href="./" class="brand"><span class="brand-mark"><span class="icon" data-icon="activity" aria-hidden="true"></span></span><span>StrokeLab<small>Research workspace</small></span></a>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation"><span class="icon" data-icon="menu" aria-hidden="true"></span><span>Menu</span></button>
+    </div>
+    <nav id="navigation" aria-label="Main" class="navigation">
+      <div class="nav-caption">Workspace</div>
+      <a href="./" ><span class="icon" data-icon="layout-dashboard" aria-hidden="true"></span><span>Overview</span></a>
+      <a href="lab.html" ><span class="icon" data-icon="flask-conical" aria-hidden="true"></span><span>Model lab</span></a>
+      <a href="results.html" ><span class="icon" data-icon="chart-no-axes-combined" aria-hidden="true"></span><span>Results</span></a>
+      <a href="dataset.html" aria-current="page"><span class="icon" data-icon="database" aria-hidden="true"></span><span>Dataset</span></a>
+      <a href="methodology.html" ><span class="icon" data-icon="layers-3" aria-hidden="true"></span><span>Methodology</span></a>
+    </nav>
+    <div class="rail-foot">
+      <div class="rail-note"><span class="status-dot"></span><span>Educational research</span></div>
+      <p>Ajayi Titus Adetolani<br><span>Federal University Oye-Ekiti</span></p>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="topbar-inner"><div><span class="icon" data-icon="panels-top-left" aria-hidden="true"></span><span>StrokeLab</span><span class="crumb-sep">/</span><strong>Dataset</strong></div><span class="top-label"><span class="icon" data-icon="graduation-cap" aria-hidden="true"></span> Final-year project</span></div></header>
+    <main id="main" class="content" tabindex="-1">
+      <header class="page-header"><div class="eyebrow"><span></span>Data provenance</div><h1>Dataset</h1><p>The notebook uses the Stroke Prediction Dataset published by fedesoriano on Kaggle. Each row records a set of attributes and a binary stroke label.</p></header>
+      <div class="dataset-grid">
+        <article class="panel source-card"><span class="metric-icon" data-icon="database" aria-hidden="true"></span><h2>Stroke Prediction Dataset</h2><p class="source-file">healthcare-dataset-stroke-data.csv</p><p>5,110 observations · 12 source columns · Kaggle dataset ID 1120859</p><p>The uploader describes the source as confidential and limits use to educational purposes. This showcase publishes aggregate results and model parameters.</p><a class="button secondary" href="https://www.kaggle.com/datasets/fedesoriano/stroke-prediction-dataset">View Kaggle dataset <span class="icon" data-icon="arrow-up-right" aria-hidden="true"></span></a></article>
+        <article class="panel chart-panel balance">
+          <header class="panel-head"><div><h2>Class balance by split</h2><p>Counts recorded in or derived from the saved split</p></div></header>
+          <div class="balance-key"><span><i class="control-dot"></i>No stroke</span><span><i class="stroke-dot"></i>Stroke</span></div>
+          <div class="balance-row"><div><strong>Training</strong><span>175 / 3,575 positive</span></div><div class="balance-track"><i style="width:4.895%"></i></div></div>
+          <div class="balance-row"><div><strong>Validation</strong><span>37 / 767 positive</span></div><div class="balance-track"><i style="width:4.824%"></i></div></div>
+          <div class="balance-row"><div><strong>Test</strong><span>37 / 767 positive</span></div><div class="balance-track"><i style="width:4.824%"></i></div></div>
+        </article>
+      </div>
+      <section class="panel evidence">
+        <header class="panel-head"><div><h2>Data dictionary</h2><p>Source columns and their role in the experiment</p></div><label class="compact-label"><span>Find a field</span><input type="search" id="field-search" placeholder="e.g. glucose"></label></header>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable field definitions">
+          <table class="dictionary"><caption class="sr-only">Dataset fields and model roles</caption><thead><tr><th scope="col">Field</th><th scope="col">Role</th><th scope="col">Definition</th></tr></thead><tbody id="field-table">
+            <tr><th scope="row"><code>id</code></th><td>Excluded</td><td>Source row identifier. Removed before modeling.</td></tr>
+            <tr><th scope="row"><code>gender</code></th><td>Categorical</td><td>Female, Male, or Other in the source. The notebook excluded the single Other row.</td></tr>
+            <tr><th scope="row"><code>age</code></th><td>Numeric</td><td>Age in years, including fractions of a year. Also used to derive age group.</td></tr>
+            <tr><th scope="row"><code>hypertension</code></th><td>Binary input</td><td>0 for absent, 1 for present.</td></tr>
+            <tr><th scope="row"><code>heart_disease</code></th><td>Binary input</td><td>0 for absent, 1 for present.</td></tr>
+            <tr><th scope="row"><code>ever_married</code></th><td>Categorical</td><td>Whether the record indicates that the person has ever married.</td></tr>
+            <tr><th scope="row"><code>work_type</code></th><td>Categorical</td><td>Children, government job, never worked, private, or self-employed.</td></tr>
+            <tr><th scope="row"><code>Residence_type</code></th><td>Categorical</td><td>Urban or rural residence.</td></tr>
+            <tr><th scope="row"><code>avg_glucose_level</code></th><td>Numeric</td><td>Average blood glucose level recorded in the source. Also used to derive glucose group. Kaggle’s data card does not specify a unit.</td></tr>
+            <tr><th scope="row"><code>bmi</code></th><td>Numeric</td><td>Body mass index. Missing training values were handled by KNN imputation.</td></tr>
+            <tr><th scope="row"><code>smoking_status</code></th><td>Categorical</td><td>Formerly smoked, never smoked, smokes, or Unknown where information is unavailable.</td></tr>
+            <tr><th scope="row"><code>stroke</code></th><td>Target</td><td>1 if a stroke was recorded, 0 otherwise.</td></tr>
+          </tbody></table>
+        </div>
+        <p class="empty-line" id="field-empty" hidden>No matching fields. Try a different search.</p><span id="field-status" role="status" class="sr-only"></span>
+      </section>
+    </main>
+    <footer class="footer"><span>StrokeLab · Ajayi Titus Adetolani</span><span>BSc Computer Science · FUOYE</span><a href="methodology.html#limits">Research limitations <span class="icon" data-icon="arrow-up-right" aria-hidden="true"></span></a></footer>
+  </div>
+</body>
+</html>
