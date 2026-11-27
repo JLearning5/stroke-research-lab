@@ -96,6 +96,7 @@ try {
     const alternate = await waitForScore(page);
     console.log(`${device}: LightGBM score ${alternate.toFixed(4)}`);
     assert.ok(alternate >= 0 && alternate <= 1 && alternate !== raised);
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({ path: resolve(output, `${device}-lab-result.png`), fullPage: true, animations: "disabled" });
     await page.getByRole("button", { name: "Reset" }).click();
     await page.getByText("Awaiting a profile").waitFor();

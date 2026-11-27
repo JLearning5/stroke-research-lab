@@ -6,7 +6,7 @@ The source directory contains a saved Kaggle notebook, fitted model artifacts, r
 
 ## Reference research
 
-Visits began on 27 November 2026 in the Codex in-app browser. Live site findings describe the observed page or control. The native Chrome window returned a minimized-window error and the Chrome fallback timed out on the mobile visit. The complete two-surface research gate remains unverified.
+Visits began on 27 November 2026 in the Codex in-app browser. Live site findings describe the observed page or control. The desktop Chrome fallback timed out on the mobile visit. Native Computer Use was able to restore Chrome from its minimized state, then stopped when it could not confirm the URL during the live data-visualization revisit. The complete two-surface research gate remains unverified.
 
 | Area and entry | Live reference and observation | Application to StrokeLab |
 | --- | --- | --- |
@@ -39,3 +39,7 @@ Desktop has a fixed navigation rail and an overview split between title and visu
 | Overview illustration | Original canvas code, based on notebook aggregate test counts | Production. No external photographs, video, sound, or 3D files needed. |
 
 No third-party gallery media or brand assets were reused.
+
+## Browser verification
+
+Playwright in Chrome exercised five pages at 1440 × 1000, 768 × 1024, and 390 × 844. It covered both inference models, required fields, preset changes, label and picture selectors, data dictionary search, keyboard dismissal of mobile navigation, and recovery from an interrupted model download. Screenshot checks covered the sidebar-to-mobile-menu change and the comparison cards, model output and class-balance visual. The original notebook required a separate evaluation CSV and figures. The app brings these views into one navigable interface and adds browser inference.
