@@ -1,6 +1,5 @@
 import { icons } from "./icons.mjs";
 
-const page = document.body.dataset.page;
 const find = selector => document.querySelector(selector);
 const withIcon = name => icons[name] || "";
 
@@ -22,11 +21,3 @@ document.addEventListener("keydown", event => {
   }
 });
 matchMedia("(max-width:600px)").addEventListener("change", () => setMenu(false));
-
-const pages = {
-  overview: "./signal.mjs",
-  lab: "./lab.mjs",
-  results: "./results.mjs",
-  dataset: "./dataset.mjs",
-};
-if (Object.hasOwn(pages, page)) import(pages[page]);

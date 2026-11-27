@@ -8,7 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.mjs"></script>
+  <script type="module" src="app.mjs?v=2"></script>
+  <script type="module" src="lab.mjs?v=2"></script>
   <title>Model lab · StrokeLab</title>
 </head>
 <body data-page="lab">
@@ -37,7 +38,7 @@
       <header class="page-header"><div class="eyebrow"><span></span>Browser inference</div><h1>Model lab</h1><p>Test the fitted Random Forest and LightGBM classifiers with fictional inputs. The model runs on this device and the form stays in this tab.</p></header>
       <div class="notice"><span class="icon" data-icon="info" aria-hidden="true"></span><div><strong>Use fictional profiles only.</strong> Scores are uncalibrated research outputs. For suspected stroke, contact local emergency services immediately. <a href="https://www.cdc.gov/stroke/signs-symptoms/index.html">Stroke signs and symptoms <span class="icon" data-icon="arrow-up-right" aria-hidden="true"></span></a></div></div>
       <div class="lab-grid">
-        <form id="lab-form" class="panel lab-form" autocomplete="off">
+        <form id="lab-form" class="panel lab-form" autocomplete="off" inert>
           <header class="panel-head"><div><h2>Profile inputs</h2><p>Load a fictional example or make your own.</p></div><button type="reset" class="text-button"><span class="icon" data-icon="rotate-ccw" aria-hidden="true"></span> Reset</button></header>
           <fieldset class="preset-group"><legend>Synthetic scenarios</legend><div><button type="button" class="chip" data-preset="younger" aria-pressed="false">Younger adult</button><button type="button" class="chip" data-preset="glucose" aria-pressed="false">Higher glucose</button><button type="button" class="chip" data-preset="older" aria-pressed="false">Older adult</button></div></fieldset>
           <fieldset class="fields"><legend>Demographics</legend>

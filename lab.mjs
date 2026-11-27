@@ -110,3 +110,5 @@ form.addEventListener("submit", event => {
     fail();
   }
 });
+
+form.inert = false;
