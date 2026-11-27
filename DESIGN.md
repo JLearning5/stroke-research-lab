@@ -28,14 +28,24 @@ The overview uses an original data-driven canvas showing one mark per held-out c
 
 Desktop has a fixed navigation rail and an overview split between title and visual. Tablet docks the navigation across the top. Mobile uses a keyboard-operable menu, collapses wide columns, and gives matrix and model controls full width. Buttons and links provide hover, visible focus, pressed and current states. The lab announces pending, result and retry states, and invalidates the current result after edits. The data dictionary includes an empty-search state. Filter and card changes use short ease-out transitions and respect reduced-motion settings.
 
+The copy names the study operation and the evidence it acts on. “Run model” initiates a computation. “Below threshold” states the model’s comparison on the displayed score scale. Visible qualifiers identify the dataset split, the metric’s denominator, and the use of fictional profiles. The interface uses 160 ms transitions for control feedback and 320 ms for changing bar lengths. The loading indicator pulses until inference settles. Reduced motion suppresses both effects.
+
+| Surface | Ready and interaction | Pending, empty and exceptional states |
+| --- | --- | --- |
+| Navigation | Selected route uses a tinted surface and `aria-current`. Mobile menu reports expansion and returns focus on Escape. | Menu is collapsed at narrow widths until requested. |
+| Lab form | Native keyboard focus, labelled fields, pressed preset indicator, per-field validation and reset. | Form is inert during startup. Run is disabled during inference. Required values must be complete. |
+| Lab output | Score, saved threshold and text comparison update together. | Awaiting, running and retry states have distinct text. An edited input clears the prior score. |
+| Charts and evidence | Ranked bars use a common 0–1 scale with numeric labels. The matrix distinguishes correct cells from errors by text and color. | A failed evaluation download exposes a reload action. Figures retain text alternatives and a full-size link. |
+| Dataset search | Filtering updates both the visible table and the accessible match count. | A no-matches entry tells the reader how to recover. |
+
 ## Material inventory
 
 | Asset | Source and terms | Use |
 | --- | --- | --- |
-| Manrope | [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/manrope), SIL OFL 1.1 | Self-hosted font, with license in the bundle. |
-| Instrument Serif | [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/instrumentserif), SIL OFL 1.1 | Self-hosted display font, with license in the bundle. |
-| Interface icons | [Lucide](https://lucide.dev/license), ISC license | Named UI icons, with license in the bundle. |
-| Study curves and training charts | Supplied local figure exports, converted to WebP for the educational showcase | Published study-level aggregates. |
+| Manrope | [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/manrope), SIL OFL 1.1 | Self-hosted variable Latin WOFF2, 24 KiB. |
+| Instrument Serif | [Google Fonts source](https://github.com/google/fonts/tree/main/ofl/instrumentserif), SIL OFL 1.1 | Self-hosted Roman and italic Latin WOFF2, roughly 42 KiB combined. |
+| Interface icons | [Lucide](https://lucide.dev/license), ISC license | Local named UI icons with a 24 × 24 view box. |
+| Study curves and training charts | Supplied local figure exports, converted to WebP for the educational showcase | Seven aggregate figures. Up to 1720 × 1160, about 23–67 KiB each. |
 | Overview illustration | Original canvas code, based on notebook aggregate test counts | Production. No external photographs, video, sound, or 3D files needed. |
 
 No third-party gallery media or brand assets were reused.
