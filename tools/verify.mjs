@@ -33,7 +33,7 @@ async function open(page, path) {
 
 async function waitForScore(page) {
   const output = page.locator("#output-content[data-score]");
-  await output.waitFor();
+  await output.waitFor({ timeout: 28000 });
   return Number(await output.getAttribute("data-score"));
 }
 
@@ -82,6 +82,7 @@ try {
     await run.click();
     assert.ok(await page.locator("#lab-form").evaluate(form => !form.checkValidity()));
     await page.getByRole("button", { name: "Younger adult" }).click();
+    assert.equal(await page.locator("input[name=age]").inputValue(), "29");
     await run.click();
     const low = await waitForScore(page);
     console.log(`${device}: Random Forest score ${low.toFixed(4)}`);
